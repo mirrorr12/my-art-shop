@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>α ART GALLERY | 藥王壇城唐卡高精細微噴</title>
+  
+  <!-- 社群 Icon 圖示庫 (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", sans-serif;
+    }
+
+    body {
+      background-color: #fafafa;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* 頂部導覽列 */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background-color: #fff;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+
+    nav a {
+      margin: 0 12px;
+      text-decoration: none;
+      color: #555;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: #000;
+      font-weight: 600;
+    }
+
+    /* 商品主區域 */
+    .product-container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    /* 左側圖庫展示 */
+    .gallery-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .main-image-box {
+      width: 100%;
+      height: 480px;
+      background-color: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    .main-image-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: opacity 0.2s ease;
+    }
+
+    /* 右側資訊區 */
+    .product-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-title {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #1a1a1a;
+      line-height: 1.3;
+    }
+
+    .price-bar {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .current-price {
+      font-size: 26px;
+      font-weight: 600;
+      color: #111;
+    }
+
+    .sale-tag {
+      background-color: #efefef;
+      padding: 2px 8px;
+      font-size: 12px;
+      border-radius: 3px;
+      color: #555;
+      letter-spacing: 0.5px;
+    }
+
+    /* 規格選單 */
+    .option-title {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .frame-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .frame-btn {
+      padding: 12px;
+      border: 1px solid #1a1a1a;
+      background-color: #1a1a1a;
+      color: #fff;
+      border-radius: 4px;
+      font-size: 14px;
+      text-align: center;
+      cursor: default;
+    }
+
+    /* 規格動態說明框 */
+    .option-description-box {
+      font-size: 13px;
+      color: #555;
+      background: #f7f7f7;
+      border: 1px solid #ececec;
+      padding: 14px;
+      border-radius: 4px;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    /* 購買按鈕 */
+    .checkout-btn {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #1a1a1a;
+      background-color: #1a1a1a;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 2px;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+
+    .checkout-btn:hover {
+      background-color: #333;
+    }
+
+    /* 下方詳情介紹區塊 */
+    .details-section {
+      max-width: 900px;
+      margin: 60px auto 40px;
+      padding: 0 20px;
+      border-top: 1px solid #eee;
+      padding-top: 50px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 35px;
+      letter-spacing: 1.5px;
+    }
+
+    .details-content {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.9;
+    }
+
+    .details-content p {
+      margin-bottom: 18px;
+    }
+
+    /* 頁尾 Footer 樣式 */
+    footer {
+      background-color: #181818;
+      color: #ccc;
+      padding: 60px 20px 40px;
+      border-top: 1px solid #282828;
+      margin-top: 80px;
+    }
+
+    .footer-container {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+    }
+
+    .social-links a {
+      color: #aaa;
+      font-size: 22px;
+      transition: color 0.3s ease, transform 0.2s ease;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .social-links a:hover {
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .footer-nav a {
+      color: #888;
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    .footer-nav a:hover {
+      color: #fff;
+    }
+
+    /* 聯絡資訊區塊 */
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      font-size: 13px;
+      color: #aaa;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-contact a {
+      color: #ddd;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-contact a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .footer-info {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.8;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .product-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .frame-options {
+        grid-template-columns: 1fr;
+      }
+      .footer-contact {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <a href="../index.html" class="logo">α ART GALLERY</a>
+    <nav>
+      <a href="../index.html">首頁</a>
+      <a href="shop-prints.html" class="active">典藏商店</a>
+      <a href="gallery-artworks.html">原作賞析</a>
+      <a href="about-artist.html">畫家介紹</a>
+    </nav>
+  </header>
+
+  <main class="product-container">
+    
+    <!-- 左側圖片區 -->
+    <div class="gallery-container">
+      <div class="main-image-box">
+        <!-- 請將下方的 src 替換為您實際的藥王壇城圖片檔名 -->
+        <img id="mainImage" src="../images/Medicine_Buddha_Mandala.jpg" alt="藥王壇城唐卡主圖">
+      </div>
+    </div>
+
+    <!-- 右側選購控制區 -->
+    <div class="product-info">
+      <h1 class="product-title">藥王壇城唐卡<br><span style="font-size:18px; font-weight:400; color:#666;">故宮典藏級高精細藝術微噴</span></h1>
+      
+      <div class="price-bar">
+        <span class="current-price">NT$ 5,500 TWD</span>
+        <span class="sale-tag">限量典藏微噴</span>
+      </div>
+
+      <!-- 規格選單 (僅畫芯) -->
+      <div class="option-title">規格：<strong style="color:#000;">典藏畫芯 (無裝裱)</strong></div>
+      <div class="frame-options">
+        <div class="frame-btn">典藏畫芯</div>
+      </div>
+
+      <!-- 規格簡介區 -->
+      <div class="option-description-box">
+        <strong>【典藏畫芯】</strong><br>
+        本作品僅提供高精細藝術微噴畫芯，不含布藝裝裱或外框，方便您依個人喜好自行至框藝店進行裝裱設計。
+      </div>
+
+      <!-- 購買按鈕 -->
+      <button class="checkout-btn" onclick="goToCheckout()">前往綠界賣場選購</button>
+    </div>
+
+  </main>
+
+  <!-- 詳情介紹區塊 -->
+  <section class="details-section" id="details">
+    <h2 class="section-title">— 作品典藏與細節 —</h2>
+    <div class="details-content">
+      <p><strong>【藥王壇城】</strong> 以東方淨琉璃世界主尊「藥師琉璃光如來」為中心，身如琉璃、內外明徹，右手結施願印持藥訶子、左手托藥缽，象徵拔除眾生身心病苦、消災延壽與圓滿安樂之大願。壇城幾何結構嚴謹對稱，融合藏傳佛教宇宙觀與慈悲療癒智慧。</p>
+      
+      <p><strong>【藝術微噴工藝】</strong> 本系列作品採用博物館級藝術微噴技術（Giclée Print），搭配純棉無酸藝術紙與高耐久顏料墨水，色彩還原度極高，能細膩呈現畫作筆觸、繁複壇城線條與金屬色彩細節，長久保存不易退色。</p>
+    </div>
+  </section>
+
+  <!-- 購買須知區塊 -->
+  <section class="details-section" id="notice" style="margin-top: 0; padding-top: 30px;">
+    <h2 class="section-title">— 購買與寄送須知 —</h2>
+    <div class="details-content">
+      <p>1. <strong>發貨時間：</strong> 故宮典藏級掃描微噴製作嚴謹，出貨時間約需 2-3 週，敬請耐心等候。</p>
+      <p>2. <strong>色差說明：</strong> 螢幕顯示器因設定不同可能略有色差，實際色彩以實品藝術微噴畫作主。</p>
+    </div>
+  </section>
+
+  <!-- 頁尾 Footer -->
+  <footer>
+    <div class="footer-container">
+      
+      <!-- 社群連結 Icon 列 -->
+      <div class="social-links">
+        <a href="https://www.instagram.com/afatseng8?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.facebook.com/tseng.yalan?locale=zh_TW" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a onclick="copyEmail()" title="複製 Email 地址"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+
+      <!-- 頁尾選單 -->
+      <nav class="footer-nav">
+        <a href="../index.html">首頁</a>
+        <a href="shop-prints.html">典藏商店</a>
+        <a href="gallery-artworks.html">原作賞析</a>
+        <a href="about-artist.html">畫家介紹</a>
+      </nav>
+
+      <!-- 綠界審核必備：聯絡電話與 Email 資訊 -->
+      <div class="footer-contact">
+        <span><i class="fa-regular fa-envelope"></i> 電子郵件：<a href="mailto:rose03120909@gmail.com">rose03120909@gmail.com</a></span>
+        <span><i class="fa-solid fa-phone"></i> 聯絡電話：<a href="tel:0981231641">0981-231-641</a></span>
+      </div>
+
+      <!-- 版權文字 -->
+      <div class="footer-info">
+        <p>Taiwan ‧ Kaohsiung</p>
+        <p>© 2026 α ART GALLERY. All Rights Reserved.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // 跳轉綠界賣場結帳頁面
+    function goToCheckout() {
+      const myPaymentUrl = "https://alphaart.cashier.ecpay.com.tw"; 
+      
+      alert(`已為您選擇：【藥王壇城唐卡 - 典藏畫芯】\n即將為您導向綠界安全賣場進行選購與結帳！`);
+      window.open(myPaymentUrl, "_blank");
+    }
+
+    // 複製 Email 到剪貼簿功能
+    function copyEmail() {
+      const email = "rose03120909@gmail.com";
+      navigator.clipboard.writeText(email).then(() => {
+        alert("已成功複製聯絡 Email：\n" + email);
+      }).catch(err => {
+        alert("聯絡 Email：\n" + email);
+      });
+    }
+  </script>
+
+</body>
+</html>
