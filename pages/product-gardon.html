@@ -331,8 +331,7 @@
     <!-- 左側圖片區 -->
     <div class="gallery-container">
       <div class="main-image-box">
-        <!-- 請依實際上傳至 images/ 資料夾的圖片檔名調整 src -->
-        <img id="mainImage" src="../images/琉璃光藥園布幔.jpg" alt="琉璃光藥園布幔主圖">
+        <img id="mainImage" src="../images/琉璃光壇城掛幔合併ss.jpg" alt="琉璃光藥園布幔主圖">
       </div>
     </div>
 
@@ -341,100 +340,4 @@
       <h1 class="product-title">琉璃光藥園布幔<br><span style="font-size:18px; font-weight:400; color:#666;">藥王壇城系列 ‧ 藝術空間掛布</span></h1>
       
       <div class="price-bar">
-        <span class="current-price">NT$ 1,280 TWD</span>
-        <span class="sale-tag">文創典藏掛布</span>
-      </div>
-
-      <!-- 規格選單 -->
-      <div class="option-title">規格：<strong style="color:#000;">藝術布幔（單幅）</strong></div>
-      <div class="frame-options">
-        <div class="frame-btn">藝術布幔</div>
-      </div>
-
-      <!-- 規格簡介區 -->
-      <div class="option-description-box">
-        <strong>【琉璃光藥園布幔】</strong><br>
-        嚴選細緻垂墜織品印製，質地輕盈柔韌、不易起皺，適合懸掛於茶席、書房、靜心空間或居家牆面，為日常環境注入清淨療癒氛圍。
-      </div>
-
-      <!-- 購買按鈕 -->
-      <button class="checkout-btn" onclick="goToCheckout()">前往綠界賣場選購</button>
-    </div>
-
-  </main>
-
-  <!-- 詳情介紹區塊 -->
-  <section class="details-section" id="details">
-    <h2 class="section-title">— 作品意涵與織品工藝 —</h2>
-    <div class="details-content">
-      <p><strong>【琉璃光藥園】</strong> 靈感源自東方淨琉璃世界藥師琉璃光如來之慈悲大願，以藥師佛清澈琉璃光洗心滌慮，滿園藥草生機盎然，象徵撫慰身心疲憊、帶來平和與療癒的祝福。</p>
-      
-      <p><strong>【高精細織品印製】</strong> 採用高解析數位熱昇華印染技術，色彩層次飽和細膩，完整保留原作筆觸與壇城細節，色牢度佳、不易褪色，讓唐卡美學自然融入生活空間。</p>
-    </div>
-  </section>
-
-  <!-- 購買須知區塊 -->
-  <section class="details-section" id="notice" style="margin-top: 0; padding-top: 30px;">
-    <h2 class="section-title">— 購買與保養須知 —</h2>
-    <div class="details-content">
-      <p>1. <strong>出貨時間：</strong> 藝術布幔印製與車縫製作細膩，下單後約需 7-14 個工作天寄出，敬請耐心等候。</p>
-      <p>2. <strong>保養與色差說明：</strong> 若需清潔建議以冷水輕柔手洗並自然陰乾，避免高溫烘乾或曝曬；螢幕顯示器因設定不同可能略有色差，實際色彩以實品布幔為準。</p>
-    </div>
-  </section>
-
-  <!-- 頁尾 Footer -->
-  <footer>
-    <div class="footer-container">
-      
-      <!-- 社群連結 Icon 列 -->
-      <div class="social-links">
-        <a href="https://www.instagram.com/afatseng8?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.facebook.com/tseng.yalan?locale=zh_TW" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a onclick="copyEmail()" title="複製 Email 地址"><i class="fa-regular fa-envelope"></i></a>
-      </div>
-
-      <!-- 頁尾選單 -->
-      <nav class="footer-nav">
-        <a href="../index.html">首頁</a>
-        <a href="shop-prints.html">典藏商店</a>
-        <a href="gallery-artworks.html">原作賞析</a>
-        <a href="about-artist.html">畫家介紹</a>
-      </nav>
-
-      <!-- 綠界審核必備：聯絡電話與 Email 資訊 -->
-      <div class="footer-contact">
-        <span><i class="fa-regular fa-envelope"></i> 電子郵件：<a href="mailto:rose03120909@gmail.com">rose03120909@gmail.com</a></span>
-        <span><i class="fa-solid fa-phone"></i> 聯絡電話：<a href="tel:0981231641">0981-231-641</a></span>
-      </div>
-
-      <!-- 版權文字 -->
-      <div class="footer-info">
-        <p>Taiwan ‧ Kaohsiung</p>
-        <p>© 2026 α ART GALLERY. All Rights Reserved.</p>
-      </div>
-
-    </div>
-  </footer>
-
-  <script>
-    // 跳轉綠界賣場結帳頁面
-    function goToCheckout() {
-      const myPaymentUrl = "https://alphaart.cashier.ecpay.com.tw"; 
-      
-      alert(`已為您選擇：【琉璃光藥園布幔】\n即將為您導向綠界安全賣場進行選購與結帳！`);
-      window.open(myPaymentUrl, "_blank");
-    }
-
-    // 複製 Email 到剪貼簿功能
-    function copyEmail() {
-      const email = "rose03120909@gmail.com";
-      navigator.clipboard.writeText(email).then(() => {
-        alert("已成功複製聯絡 Email：\n" + email);
-      }).catch(err => {
-        alert("聯絡 Email：\n" + email);
-      });
-    }
-  </script>
-
-</body>
-</html>
+        <span class="current-
