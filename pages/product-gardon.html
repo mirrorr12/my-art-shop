@@ -337,24 +337,25 @@
 
     <!-- 右側選購控制區 -->
     <div class="product-info">
-      <h1 class="product-title">琉璃光藥園布幔<br><span style="font-size:18px; font-weight:400; color:#666;">藥王壇城系列 ‧ 藝術空間掛布</span></h1>
+      <h1 class="product-title">琉璃光藥園布幔<br><span style="font-size:18px; font-weight:400; color:#666;">藥王壇城系列</span></h1>
       
       <div class="price-bar">
         <span class="current-price">NT$ 4,900 TWD</span>
-        <span class="sale-tag">文創典藏掛布</span>
+        <span class="sale-tag">文創隨行典藏品</span>
       </div>
 
-      <!-- 規格選單 -->
-      <div class="option-title">規格：<strong style="color:#000;">藝術布幔（單幅）</strong></div>
-      <div class="frame-options">
-        <div class="frame-btn">藝術布幔</div>
-      </div>
+ <!-- 規格選單 -->
+        <div class="option-title">規格：<strong id="selectedOptionText" style="color:#000;">掛布</strong></div>
+        <div class="frame-options">
+          <div class="frame-btn active" onclick="selectSpec('掛布', this)">掛布</div>
+          <div class="frame-btn" onclick="selectSpec('披巾', this)">披巾</div>
+        </div>
 
-      <!-- 規格簡介區 -->
-      <div class="option-description-box">
-        <strong>【琉璃光藥園布幔】</strong><br>
-        嚴選細緻垂墜織品印製，質地輕盈柔韌、不易起皺，適合懸掛於茶席、書房、靜心空間或居家牆面，為日常環境注入清淨療癒氛圍。
-      </div>
+        <!-- 規格簡介區 -->
+        <div class="option-description-box" id="specDescription">
+          <strong>【琉璃光藥園掛布】</strong><br>
+          嚴選細緻垂墜織品印製，質地輕盈柔韌、不易起皺，適合懸掛於茶席、書房、靜心空間或居家牆面，為日常環境注入清淨療癒氛圍。
+        </div>
 
       <!-- 購買按鈕 -->
       <button class="checkout-btn" onclick="goToCheckout()">前往綠界賣場選購</button>
@@ -423,7 +424,26 @@
       alert(`已為您選擇：【琉璃光藥園布幔】\n即將為您導向綠界安全賣場進行選購與結帳！`);
       window.open(myPaymentUrl, "_blank");
     }
+const specData = {
+    '掛布': {
+      title: '【琉璃光藥園掛布】',
+      desc: '嚴選細緻緞面布品高清印製，質地輕盈柔軟具垂墜度，有織帶掛耳適合懸掛於茶席、書房、牆面、窗簾、門簾，或在靜心空間可凝視琉璃光、隨神奇放射感的藍光霓虹身心放鬆。布幔細膩光滑有親膚性，也適合鋪在地毯或戶外草地上，當你坐在琉璃光中，也許會感受到藥師佛的大願慈悲所帶來的清淨療癒與加持。'
+    },
+    '披巾': {
+      title: '【琉璃光藥園披巾】',
+      desc: '選用親膚透氣天然纖維雙層二重紗棉布及安全印花墨水印製，質地細緻，適合肌膚敏感者、嬰兒、長者。可蓋、可披、可圍，適合日常冷氣房保暖、禪修打坐或穿圍披掛，將藥王淨土的祝福隨身相伴。'
+    }
+  };
 
+  function selectSpec(type, btnElement) {
+    document.getElementById('selectedOptionText').textContent = type;
+    const buttons = document.querySelectorAll('.frame-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    btnElement.classList.add('active');
+
+    const info = specData[type];
+    document.getElementById('specDescription').innerHTML = `<strong>${info.title}</strong><br>${info.desc}`;
+  }
     // 複製 Email 到剪貼簿功能
     function copyEmail() {
       const email = "rose03120909@gmail.com";
